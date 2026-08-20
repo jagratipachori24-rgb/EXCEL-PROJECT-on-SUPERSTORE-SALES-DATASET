@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superstore Sales Data Analysis - Slide Deck</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #0f1419;
+        color: #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+
+    .slide {
+        width: 1280px;
+        height: 720px;
+        background-color: #1a202c;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 50px 60px 40px 60px;
+        flex-shrink: 0;
+    }
+
+    .slide-footer {
+        position: absolute;
+        bottom: 20px;
+        right: 30px;
+        font-size: 11px;
+        color: #64748b;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .slide-footer::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: #38bdf8;
+        border-radius: 50%;
+    }
+
+    h1.slide-title {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+        margin-bottom: 24px;
+        line-height: 1.25;
+    }
+
+    p.slide-subtitle {
+        font-size: 18px;
+        color: #94a3b8;
+        font-weight: 400;
+        line-height: 1.5;
+        max-width: 900px;
+    }
+
+    /* SLIDE 1 - Title Slide */
+    .slide-1 {
+        background: radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 25% 85%, rgba(239, 68, 68, 0.12) 0%, transparent 45%),
+                    #182026;
+        justify-content: center;
+    }
+
+    .title-main {
+        font-size: 58px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 24px;
+        max-width: 1000px;
+    }
+
+    .title-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, #475569, transparent);
+        margin-bottom: 24px;
+    }
+
+    .title-sub {
+        font-size: 22px;
+        color: #94a3b8;
+        line-height: 1.4;
+        max-width: 800px;
+        margin-bottom: 80px;
+    }
+
+    .title-box {
+        position: absolute;
+        bottom: 50px;
+        right: 60px;
+        border: 1px solid #334155;
+        background: rgba(15, 23, 42, 0.6);
+        padding: 20px 24px;
+        border-radius: 8px;
+        backdrop-filter: blur(8px);
+    }
+
+    .title-box div {
+        font-size: 14px;
+        color: #cbd5e1;
+        margin-bottom: 6px;
+    }
+
+    .title-box div:last-child {
+        margin-bottom: 0;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    /* SLIDE 2 - Executive Dashboard */
+    .hero-metrics {
+        display: flex;
+        gap: 0;
+        border-top: 2px solid #334155;
+        border-bottom: 2px solid #ef4444;
+        padding: 24px 0;
+        margin-top: 10px;
+        margin-bottom: 35px;
+    }
+
+    .metric-col {
+        flex: 1;
+        padding: 0 24px;
+        border-right: 1px solid #334155;
+    }
+
+    .metric-col:first-child {
+        padding-left: 0;
+    }
+
+    .metric-col:last-child {
+        border-right: none;
+    }
+
+    .metric-label {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .metric-value {
+        font-size: 46px;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+    .metric-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: #10b981;
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    .risk-cards {
+        display: flex;
+        gap: 20px;
+    }
+
+    .risk-card {
+        flex: 1;
+        border: 1px solid #7f1d1d;
+        background-color: rgba(127, 29, 29, 0.15);
+        border-radius: 8px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .risk-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        background-color: rgba(239, 68, 68, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ef4444;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .risk-text strong {
+        color: #f87171;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .risk-text p {
+        font-size: 13px;
+        color: #cbd5e1;
+        line-height: 1.4;
+    }
+
+    /* SLIDE 3 - Regional Table Matrix */
+    .table-container {
+        display: flex;
+        gap: 30px;
+        margin-top: 10px;
+    }
+
+    table.styled-table {
+        width: 68%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #334155;
+    }
+
+    table.styled-table th {
+        background-color: #0f172a;
+        color: #94a3b8;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        padding: 14px 18px;
+        border-bottom: 1px solid #334155;
+    }
+
+    table.styled-table td {
+        padding: 14px 18px;
+        font-size: 15px;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .bg-green-dark { background-color: rgba(16, 185, 129, 0.25); color: #34d399; font-weight: 600; }
+    .bg-green-light { background-color: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .bg-neutral { background-color: rgba(148, 163, 184, 0.1); color: #cbd5e1; }
+    .bg-orange { background-color: rgba(249, 115, 22, 0.15); color: #fb923c; }
+    .bg-red { background-color: rgba(239, 68, 68, 0.25); color: #f87171; font-weight: 600; }
+
+    .side-insight-box {
+        width: 32%;
+        border: 1px solid #ef4444;
+        background: rgba(239, 68, 68, 0.05);
+        border-radius: 8px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .side-insight-box p {
+        font-size: 15px;
+        color: #e2e8f0;
+        line-height: 1.6;
+    }
+
+    /* SLIDE 4 - Deep Dive South Region */
+    .split-layout {
+        display: flex;
+        gap: 30px;
+        margin-top: 10px;
+        height: 100%;
+    }
+
+    .left-panel-red {
+        width: 35%;
+        background-color: #1e1114;
+        border: 1px solid #ef4444;
+        border-radius: 8px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .big-loss {
+        font-size: 52px;
+        font-weight: 800;
+        color: #ef4444;
+        margin: 15px 0 5px 0;
+    }
+
+    .right-panel-charts {
+        width: 65%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .bar-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .bar-item {
+        background: #0f172a;
+        border-radius: 6px;
+        padding: 14px 18px;
+        border: 1px solid #334155;
+    }
+
+    .bar-fill {
+        height: 18px;
+        background: linear-gradient(90deg, #ef4444, #dc2626);
+        border-radius: 4px;
+        margin-top: 8px;
+    }
+
+    /* SLIDE 5 - Segment Efficiency Seesaw */
+    .seesaw-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 20px;
+    }
+
+    .segment-card {
+        flex: 1;
+        border-radius: 10px;
+        padding: 28px;
+        border: 2px solid;
+    }
+
+    .segment-card.small-biz {
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.05);
+    }
+
+    .segment-card.corporate {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.05);
+    }
+
+    .segment-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .sb-badge { background: #10b981; color: #000; }
+    .corp-badge { background: #ef4444; color: #fff; }
+
+    .seg-stat {
+        font-size: 42px;
+        font-weight: 800;
+        margin: 12px 0 4px 0;
+    }
+
+    .pivot-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #94a3b8;
+    }
+
+    /* SLIDE 6 - Growth Engines vs Margin Drains (Diverging Bar Chart) */
+    .chart-container {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .diverging-row {
+        display: flex;
+        align-items: center;
+        height: 48px;
+    }
+
+    .label-left {
+        width: 250px;
+        text-align: right;
+        padding-right: 15px;
+        font-size: 14px;
+        color: #cbd5e1;
+        font-weight: 500;
+    }
+
+    .label-right {
+        width: 250px;
+        text-align: left;
+        padding-left: 15px;
+        font-size: 14px;
+        color: #cbd5e1;
+        font-weight: 500;
+    }
+
+    .center-axis {
+        width: 2px;
+        height: 100%;
+        background-color: #475569;
+        position: relative;
+    }
+
+    .bar-neg-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .bar-pos-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .bar-neg {
+        height: 24px;
+        background-color: #ef4444;
+        border-radius: 4px 0 0 4px;
+    }
+
+    .bar-pos {
+        height: 24px;
+        background-color: #10b981;
+        border-radius: 0 4px 4px 0;
+    }
+
+    /* SLIDE 7 - Venn Diagram */
+    .venn-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+        position: relative;
+    }
+
+    .venn-circle {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #e2e8f0;
+        background: rgba(30, 41, 59, 0.4);
+        backdrop-filter: blur(4px);
+    }
+
+    .venn-1 { transform: translate(-90px, -40px); }
+    .venn-2 { transform: translate(90px, -40px); }
+    .venn-3 { transform: translate(0px, 80px); }
+
+    .venn-core {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ef4444 0%, rgba(239, 68, 68, 0.4) 100%);
+        box-shadow: 0 0 25px #ef4444;
+        transform: translate(0, 10px);
+        z-index: 10;
+    }
+
+    /* SLIDE 8 - Waterfall Chart */
+    .waterfall-chart {
+        display: flex;
+        align-items: flex-end;
+        height: 340px;
+        gap: 40px;
+        margin-top: 30px;
+        padding: 20px 40px;
+        border-bottom: 2px solid #334155;
+    }
+
+    .wf-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+        position: relative;
+    }
+
+    .wf-bar {
+        width: 100%;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    /* SLIDE 9 - Donut / Capital Allocation */
+    .capital-layout {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        margin-top: 20px;
+    }
+
+    .donut-graphic {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: conic-gradient(#10b981 0% 47.78%, #334155 47.78% 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .donut-inner {
+        width: 220px;
+        height: 220px;
+        background: #1a202c;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* SLIDE 10 & 11 - Action Plan Cards */
+    .action-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    .action-card {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .action-icon {
+        width: 44px;
+        height: 44px;
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #38bdf8;
+        flex-shrink: 0;
+    }
+
+    .grid-2x2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .grid-card {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 24px;
+    }
+</style>
+</head>
+<body>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide slide-1">
+        <div class="title-main">Margin Diagnostic and Reallocation Playbook</div>
+        <div class="title-divider"></div>
+        <div class="title-sub">Isolating regional profit bleeds, identifying customer efficiency paradoxes, and mapping the execution plan for H2.</div>
+        
+        <div class="title-box">
+            <div><strong>Focus Areas:</strong> Regional Disparities | Product Subsidization | Segment Efficiency</div>
+            <div><strong>Total H1 Revenue Base:</strong> $1.92M</div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 2: EXECUTIVE DASHBOARD -->
+    <div class="slide">
+        <h1 class="slide-title">Strong H1 revenue and MoM growth mask localized profitability fractures</h1>
+        
+        <div class="hero-metrics">
+            <div class="metric-col">
+                <div class="metric-label">Total H1 Revenue</div>
+                <div class="metric-value">$1,924,337.88</div>
+            </div>
+            <div class="metric-col">
+                <div class="metric-label">June 2015 Revenue</div>
+                <div class="metric-value">$355,368.80</div>
+                <div class="metric-badge">↑ +15.92% MoM Growth</div>
+            </div>
+            <div class="metric-col">
+                <div class="metric-label">Total Store Profit</div>
+                <div class="metric-value" style="color: #34d399;">$224,077.61</div>
+                <div style="font-size: 14px; color: #94a3b8; margin-top: 4px;">11.64% Margin</div>
+            </div>
+        </div>
+
+        <div style="font-size: 16px; font-weight: 600; color: #f87171; margin-bottom: 12px;">Systemic Risks Detected</div>
+        <div class="risk-cards">
+            <div class="risk-card">
+                <div class="risk-icon">📍</div>
+                <div class="risk-text">
+                    <strong>Regional Leakage</strong>
+                    <p>Net profit bleed isolated in the South territory (-$14.4K profit; -4.04% margin).</p>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="risk-icon">🏷️</div>
+                <div class="risk-text">
+                    <strong>Category Erosion</strong>
+                    <p>Persistent margin losses in select furniture lines (Tables: -$7.2K profit) and basic supplies.</p>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="risk-icon">💼</div>
+                <div class="risk-text">
+                    <strong>Segment Mismatch</strong>
+                    <p>Severe efficiency mismatch in high-volume Corporate accounts (8.28% margin vs 16.31% in Small Biz).</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 3: REGIONAL TABLE MATRIX -->
+    <div class="slide">
+        <h1 class="slide-title">Targeted regional portfolio audit reveals sharp performance disparities</h1>
+        <p class="slide-subtitle" style="margin-bottom: 20px;">Regional Diagnostic Matrix (Targeted Audit Base: $565,000.00)</p>
+
+        <div class="table-container">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Total Sales ($)</th>
+                        <th>Revenue Share (%)</th>
+                        <th>Operational Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-green-dark">
+                        <td>West</td>
+                        <td>$145,000.00</td>
+                        <td>25.66%</td>
+                        <td>Top Performer (Above Avg) ↑</td>
+                    </tr>
+                    <tr class="bg-green-light">
+                        <td>North</td>
+                        <td>$125,000.00</td>
+                        <td>22.12%</td>
+                        <td>Strong Growth (Above Avg) ↑</td>
+                    </tr>
+                    <tr class="bg-neutral">
+                        <td>East</td>
+                        <td>$110,000.00</td>
+                        <td>19.47%</td>
+                        <td>Stable (Near Avg) ↔</td>
+                    </tr>
+                    <tr class="bg-orange">
+                        <td>South</td>
+                        <td>$98,000.00</td>
+                        <td>17.35%</td>
+                        <td>Underperforming (Below Avg) ↓</td>
+                    </tr>
+                    <tr class="bg-red">
+                        <td>Central</td>
+                        <td>$87,000.00</td>
+                        <td>15.40%</td>
+                        <td>Critical Drag (Lowest Volume) ↓</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="side-insight-box">
+                <p><strong>Operational Takeaway:</strong><br><br>Central generates strong margin returns (17.26%) but represents a critical drag in volume, while the South underperforms across all primary sales vectors and runs a net loss overall.</p>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 4: SOUTH REGION DRILLDOWN -->
+    <div class="slide">
+        <h1 class="slide-title">Severe discounting in the South territory drives a definitive net operating loss</h1>
+        
+        <div class="split-layout">
+            <div class="left-panel-red">
+                <div>
+                    <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #f87171;">South Region Performance</div>
+                    <div class="big-loss">-$14,424.05</div>
+                    <div style="font-size: 18px; font-weight: 600; color: #ffffff;">Net Margin Loss</div>
+                </div>
+                <div style="font-size: 14px; color: #cbd5e1; line-height: 1.5; border-top: 1px solid #7f1d1d; padding-top: 15px;">
+                    -4.04% Margin on $357,105.12 in total territory sales.
+                </div>
+            </div>
+
+            <div class="right-panel-charts">
+                <div style="font-size: 16px; font-weight: 600; color: #e2e8f0; margin-bottom: 10px;">Category Margin Drain Diagnostics</div>
+                
+                <div class="bar-group">
+                    <div class="bar-item">
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span>Primary Driver: Technology Category</span>
+                            <span style="color: #f87171; font-weight: 700;">-$13,449.78 profit</span>
+                        </div>
+                        <div class="bar-fill" style="width: 85%;"></div>
+                    </div>
+
+                    <div class="bar-item" style="margin-left: 30px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span>Specific Culprit: Telephones & Communication</span>
+                            <span style="color: #f87171; font-weight: 700;">-$12,905.00 profit</span>
+                        </div>
+                        <div class="bar-fill" style="width: 80%; background: #b91c1c;"></div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #334155; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+                        The South operates at a heavy deficit driven almost entirely by <strong>severe, unprofitable discounting</strong> and <strong>highly elevated fulfillment costs</strong> within telecommunication lines.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 5: SEGMENT SEESAW -->
+    <div class="slide">
+        <h1 class="slide-title">Corporate volume creates an efficiency drag compared to Small Business yields</h1>
+        
+        <div class="seesaw-container">
+            <div class="segment-card small-biz">
+                <span class="segment-badge sb-badge">High Margin / Moderate Volume</span>
+                <h3 style="font-size: 22px; color: #ffffff;">Small Business Segment</h3>
+                <div style="margin-top: 15px; font-size: 14px; color: #cbd5e1;">Sales Volume: <strong style="color: #fff;">$400,293.94</strong></div>
+                <div style="font-size: 14px; color: #cbd5e1;">Profit Yield: <strong style="color: #34d399;">$65,304.91</strong></div>
+                
+                <div class="seg-stat" style="color: #34d399;">16.31%</div>
+                <div style="font-size: 13px; color: #94a3b8;">Margin Efficiency (Highest overall)</div>
+            </div>
+
+            <div class="pivot-icon">⚖️</div>
+
+            <div class="segment-card corporate">
+                <span class="segment-badge corp-badge">Low Margin / High Volume</span>
+                <h3 style="font-size: 22px; color: #ffffff;">Corporate Segment</h3>
+                <div style="margin-top: 15px; font-size: 14px; color: #cbd5e1;">Sales Volume: <strong style="color: #fff;">$657,784.53</strong> (Highest overall)</div>
+                <div style="font-size: 14px; color: #cbd5e1;">Profit Yield: <strong style="color: #f87171;">$54,444.19</strong></div>
+                
+                <div class="seg-stat" style="color: #f87171;">8.28%</div>
+                <div style="font-size: 13px; color: #94a3b8;">Margin Efficiency (Lowest overall)</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; background: rgba(15, 23, 42, 0.8); padding: 16px; border-radius: 8px; border: 1px solid #334155;">
+            <p style="font-size: 14px; color: #cbd5e1;">
+                Corporate segments drive heavy volume but signal heavy over-discounting, functioning as <strong>'empty calories'</strong> compared to the high-yield Small Business segment.
+            </p>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 6: DIVERGING BAR CHART -->
+    <div class="slide">
+        <h1 class="slide-title">Top-performing core supplies are subsidizing structural losses in furniture and basics</h1>
+        
+        <div class="chart-container">
+            <div class="diverging-row">
+                <div class="label-left"></div>
+                <div class="bar-neg-wrapper"></div>
+                <div class="center-axis"></div>
+                <div class="bar-pos-wrapper">
+                    <div class="bar-pos" style="width: 80%;"></div>
+                </div>
+                <div class="label-right" style="color: #34d399;">Binders & Accessories (+$59.3K | 31.89%)</div>
+            </div>
+
+            <div class="diverging-row">
+                <div class="label-left"></div>
+                <div class="bar-neg-wrapper"></div>
+                <div class="center-axis"></div>
+                <div class="bar-pos-wrapper">
+                    <div class="bar-pos" style="width: 65%;"></div>
+                </div>
+                <div class="label-right" style="color: #34d399;">Chairs & Chairmats (+$48.7K | 18.65%)</div>
+            </div>
+
+            <div class="diverging-row">
+                <div class="label-left" style="color: #f87171;">Tables (-$7,240.07 profit)</div>
+                <div class="bar-neg-wrapper">
+                    <div class="bar-neg" style="width: 50%;"></div>
+                </div>
+                <div class="center-axis"></div>
+                <div class="bar-pos-wrapper"></div>
+                <div class="label-right"></div>
+            </div>
+
+            <div class="diverging-row">
+                <div class="label-left" style="color: #f87171;">Rubber Bands (-$1,544.83 profit)</div>
+                <div class="bar-neg-wrapper">
+                    <div class="bar-neg" style="width: 20%;"></div>
+                </div>
+                <div class="center-axis"></div>
+                <div class="bar-pos-wrapper"></div>
+                <div class="label-right"></div>
+            </div>
+
+            <div class="diverging-row">
+                <div class="label-left" style="color: #f87171;">Scissors & Trimmers (-$1,291.10 profit)</div>
+                <div class="bar-neg-wrapper">
+                    <div class="bar-neg" style="width: 16%;"></div>
+                </div>
+                <div class="center-axis"></div>
+                <div class="bar-pos-wrapper"></div>
+                <div class="label-right"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; background: rgba(15, 23, 42, 0.8); padding: 18px; border-radius: 8px; border: 1px solid #334155; text-align: center;">
+            <p style="font-size: 14px; color: #e2e8f0;">
+                Total company earnings rely dangerously on Binders and Chairs paying for persistent, unmitigated margin drag in Tables and minor supplies.
+            </p>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 7: VENN DIAGRAM -->
+    <div class="slide">
+        <h1 class="slide-title">The profit erosion convergence</h1>
+        
+        <div class="venn-wrapper" style="height: 420px;">
+            <div class="venn-circle venn-1">South Region<br><span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(Freight & Territory Dynamics)</span></div>
+            <div class="venn-circle venn-2">Corporate Segment<br><span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(Over-discounting & Volume Bloat)</span></div>
+            <div class="venn-circle venn-3">Technology & Tables<br><span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(Unprofitable Product Lines)</span></div>
+            <div class="venn-core"></div>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid #ef4444; padding: 18px; border-radius: 8px; margin-top: 10px; text-align: center;">
+            <p style="font-size: 14px; color: #cbd5e1;">
+                The profitability issue is not a generalized revenue failure. It is a <strong>highly localized pricing, fulfillment, and discounting failure</strong> concentrated where these three variables intersect.
+            </p>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 8: WATERFALL CHART -->
+    <div class="slide">
+        <h1 class="slide-title">The absolute cost of systemic profit leakage</h1>
+        
+        <div class="waterfall-chart">
+            <div class="wf-col">
+                <div style="font-size: 13px; color: #34d399; margin-bottom: 8px; font-weight: 700;">+$23,865.90</div>
+                <div class="wf-bar" style="height: 85%; background: #10b981; color: #000;">Fellowes PB500</div>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: center;">Top SKU Profit</div>
+            </div>
+
+            <div class="wf-col">
+                <div style="font-size: 13px; color: #f87171; margin-bottom: 8px; font-weight: 700;">-$14,424.05</div>
+                <div class="wf-bar" style="height: 50%; background: #ef4444; color: #fff;">South Deficit</div>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: center;">Erased by South Region</div>
+            </div>
+
+            <div class="wf-col">
+                <div style="font-size: 13px; color: #f87171; margin-bottom: 8px; font-weight: 700;">-$7,240.07</div>
+                <div class="wf-bar" style="height: 26%; background: #dc2626; color: #fff;">Tables Loss</div>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: center;">Erased by Tables Category</div>
+            </div>
+
+            <div class="wf-col">
+                <div style="font-size: 13px; color: #38bdf8; margin-bottom: 8px; font-weight: 700;">$2,201.78</div>
+                <div class="wf-bar" style="height: 12%; background: #38bdf8; color: #000;">Net</div>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: center;">Remaining Profit</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; text-align: center; font-size: 16px; font-weight: 600; color: #ffffff;">
+            The entirety of the profit generated by our top-selling SKU is nearly wiped out by just two unmanaged operational bleeds.
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 9: DONUT / CAPITAL ALLOCATION -->
+    <div class="slide">
+        <h1 class="slide-title">Concentrating working capital in the West and North regional engines</h1>
+        
+        <div class="capital-layout">
+            <div class="donut-graphic">
+                <div class="donut-inner">
+                    <span style="font-size: 42px; font-weight: 800; color: #34d399;">47.78%</span>
+                    <span style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">Share of Target Portfolio Sales</span>
+                </div>
+            </div>
+
+            <div style="flex: 1;">
+                <div style="border-left: 4px solid #10b981; padding-left: 20px; margin-bottom: 25px;">
+                    <h3 style="font-size: 24px; color: #ffffff; margin-bottom: 8px;">Combined Sales: $270,000.00</h3>
+                    <p style="font-size: 15px; color: #94a3b8;">West ($145,000.00) + North ($125,000.00)</p>
+                </div>
+
+                <p style="font-size: 16px; color: #cbd5e1; line-height: 1.6;">
+                    These two regions drastically outperform the $113,000 regional mean. They represent our <strong>most efficient capital deployment zones</strong> for H2 inventory and promotional resource allocation.
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 10: EXECUTIVE ACTION PLAN PHASE 1 -->
+    <div class="slide">
+        <h1 class="slide-title">Executive Treatment Plan Phase 1: Immediate margin stabilization</h1>
+        
+        <div class="action-grid">
+            <div class="action-card">
+                <div class="action-icon">🔒</div>
+                <div>
+                    <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 4px;">Action 1: Restructure South Region Strategy</h3>
+                    <p style="font-size: 14px; color: #94a3b8;">Implement immediate freight adjustments and price floor reviews across the South to arrest the -4.04% margin loss, targeting Technology discounting.</p>
+                </div>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">✂️</div>
+                <div>
+                    <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 4px;">Action 2: Rationalize Loss-Making Lines</h3>
+                    <p style="font-size: 14px; color: #94a3b8;">Phase out or aggressively renegotiate vendor terms for persistent drains: Tables (-$7,240.07), Rubber Bands, and Scissors.</p>
+                </div>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">🔍</div>
+                <div>
+                    <h3 style="font-size: 18px; color: #ffffff; margin-bottom: 4px;">Action 3: Audit Underperforming Volumes</h3>
+                    <p style="font-size: 14px; color: #94a3b8;">Initiate immediate supply chain and sales reviews for Central ($87K total sales; trailing portfolio mean by 23.01%) despite its healthy margin, to unlock trapped volume.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+    <!-- SLIDE 11: EXECUTIVE ACTION PLAN PHASE 2 -->
+    <div class="slide">
+        <h1 class="slide-title">Executive Treatment Plan Phase 2: Reallocation for profitable expansion</h1>
+        
+        <div class="grid-2x2">
+            <div class="grid-card">
+                <h3 style="font-size: 16px; color: #34d399; margin-bottom: 8px;">Allocation 1: Capitalize on High-Margin Supplies</h3>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">Reallocate marketing spend and inventory working capital toward Binders (31.89% margin) and Chairs (18.65% margin).</p>
+            </div>
+
+            <div class="grid-card">
+                <h3 style="font-size: 16px; color: #34d399; margin-bottom: 8px;">Allocation 2: Maximize West & North Territories</h3>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">Deploy additional inventory and promotional resources to the West and North to maximize return on the territories generating 47.78% of target sales.</p>
+            </div>
+
+            <div class="grid-card">
+                <h3 style="font-size: 16px; color: #38bdf8; margin-bottom: 8px;">Allocation 3: Shift Segment Focus</h3>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">Pivot acquisition marketing away from high-volume, low-margin Corporate accounts (8.28% margin) and double down on capturing the Small Business segment (16.31% margin).</p>
+            </div>
+
+            <div class="grid-card">
+                <h3 style="font-size: 16px; color: #38bdf8; margin-bottom: 8px;">Allocation 4: Stabilize East Territory</h3>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">Assess localized marketing levers in the East to push sales past the $113K benchmark and prevent stagnation.</p>
+            </div>
+        </div>
+        <div class="slide-footer">SuperStore Sales Analytics</div>
+    </div>
+
+</body>
+</html>
